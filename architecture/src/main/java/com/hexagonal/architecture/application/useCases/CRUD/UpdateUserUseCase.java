@@ -22,7 +22,7 @@ public class UpdateUserUseCase {
 
         user.setName(request.getName());
         user.setEmail(request.getEmail());
-        user.setPassword(request.getPassword());
+        user.setPasswordHash(request.getPassword());
 
         repository.save(user);
     }

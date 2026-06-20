@@ -1,14 +1,16 @@
 package com.hexagonal.architecture.application.DTO.request;
 
+import com.hexagonal.architecture.domain.service.PasswordHash;
+
 public class UpdateUserRequest {
 
     private String name;
 
     private String email;
 
-    private String password;
+    private PasswordHash password;
 
-    public UpdateUserRequest(String name, String email, String password) {
+    public UpdateUserRequest(String name, String email, PasswordHash password) {
         this.name = name;
         this.email = email;
         this.password = password;
@@ -30,11 +32,11 @@ public class UpdateUserRequest {
         this.email = email;
     }
 
-    public String getPassword() {
+    public PasswordHash getPassword() {
         return password;
     }
 
-    public void setPassword(String password) {
+    public void setPassword(PasswordHash password) {
         this.password = password;
     }
 }

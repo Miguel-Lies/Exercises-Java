@@ -3,8 +3,12 @@ package com.hexagonal.architecture.adapters.output.persistence.mapper;
 import com.hexagonal.architecture.adapters.output.persistence.entity.UserEntity;
 import com.hexagonal.architecture.domain.model.User;
 import com.hexagonal.architecture.domain.service.PasswordHash;
+import org.springframework.stereotype.Component;
 
+
+@Component
 public class UserMapper {
+
 
     public UserEntity toEntity(User user) {
 
@@ -13,18 +17,17 @@ public class UserMapper {
         entity.setId(user.getId());
         entity.setName(user.getName());
         entity.setEmail(user.getEmail());
-        entity.setPasswordHash(user.getPassword()
-        );
-
+        entity.setPasswordHash(user.getPasswordHash().getValue());
         return entity;
     }
 
     public User toDomain(UserEntity entity) {
-
-        return new User(
-                entity.getName(),
-                entity.getEmail(),
-                new PasswordHash(entity.getPasswordHash())
-        );
+        User user = new User();
+        user.setId(entity.getId());
+        user.setName(entity.getName());
+        user.setEmail(entity.getEmail());
+        user.setPasswordHash(new PasswordHash(entity.getPasswordHash()));
+        return user;
     }
 }
+

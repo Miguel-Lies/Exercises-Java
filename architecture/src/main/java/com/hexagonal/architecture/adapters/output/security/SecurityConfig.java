@@ -23,6 +23,7 @@ public class SecurityConfig {
 
     private final JwtAuthentication jwtAuthentication;
 
+    @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) {
         return httpSecurity
                 .csrf(AbstractHttpConfigurer::disable)
@@ -34,9 +35,10 @@ public class SecurityConfig {
                     response.setStatus(HttpStatus.FORBIDDEN.value());
                 }))
                 .authorizeHttpRequests(auth ->
-                        auth.requestMatchers("/user/create", "/user/login")
+                        auth.requestMatchers("/user/create","/user/login")
                                 .permitAll()
-                                .anyRequest())
+                                .anyRequest()
+                                .authenticated())
                 .addFilterBefore(jwtAuthentication, UsernamePasswordAuthenticationFilter.class)
                 .build();
     }

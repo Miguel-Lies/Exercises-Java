@@ -32,9 +32,6 @@ public class UserEntity {
     private String email;
 
     @Column(nullable = false)
-    private String password;
-
-    @Column(nullable = false)
     private String passwordHash;
 
 

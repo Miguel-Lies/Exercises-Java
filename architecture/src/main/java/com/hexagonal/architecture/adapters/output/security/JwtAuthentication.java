@@ -29,13 +29,13 @@ public class JwtAuthentication extends OncePerRequestFilter {
                                     @NonNull FilterChain filterChain) throws ServletException, IOException {
 
         String authorizationHeader=request.getHeader("Authorization");
-        if (StringUtils.hasText(authorizationHeader) & authorizationHeader.startsWith("Bearer ")){
+        if (StringUtils.hasText(authorizationHeader) && authorizationHeader.startsWith("Bearer ")){
             String token=authorizationHeader.substring(7);
         if (AccessToken.isTokenValid(token)){
             String username=AccessToken.getUsername(token);
             UserDetails userDetails=userDetailsService.loadUserByUsername(username);
-            UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken=new UsernamePasswordAuthenticationToken(userDetails,null,userDetails.getAuthorities());
-            SecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationToken);
+            UsernamePasswordAuthenticationToken auth=new UsernamePasswordAuthenticationToken(userDetails,null,userDetails.getAuthorities());
+            SecurityContextHolder.getContext().setAuthentication(auth);
         }
         }
 

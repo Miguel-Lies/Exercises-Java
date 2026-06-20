@@ -13,7 +13,7 @@ public class User {
 
     private String email;
 
-    private String password;
+    private String token;
 
     private PasswordHash passwordHash;
 
@@ -42,22 +42,25 @@ public class User {
         this.email = email;
     }
 
-    public User(String name, String email) {
+    public User(String name, String email,String token) {
         this.name = name;
         this.email = email;
+        this.token=token;
     }
 
-    public User(UUID id, String name, String email, String password) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
-        this.password = password;
-    }
 
     public User(String name, String email, PasswordHash passwordHash) {
         this.name = name;
         this.email = email;
         this.passwordHash = passwordHash;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
     }
 
     public PasswordHash getPasswordHash() {
@@ -92,11 +95,4 @@ public class User {
         this.email = email;
     }
 
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
 }

@@ -6,17 +6,23 @@ public class CreateUserResponse {
 
     private String email;
 
+    private String token;
+
     private String password;
 
-    public CreateUserResponse(String name, String email, String password) {
+
+    public CreateUserResponse(String name, String email,String token) {
         this.name = name;
         this.email = email;
-        this.password = password;
+        this.token=token;
     }
 
-    public CreateUserResponse(String name, String email) {
-        this.name = name;
-        this.email = email;
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
     }
 
     public String getName() {
